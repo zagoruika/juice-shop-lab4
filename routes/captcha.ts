@@ -19,7 +19,11 @@ export function captchas () {
     const secondOperator = operators[Math.floor((Math.random() * 3))]
 
     const expression = firstTerm.toString() + firstOperator + secondTerm.toString() + secondOperator + thirdTerm.toString()
-    const answer = eval(expression).toString() // eslint-disable-line no-eval
+    const applyOp = (a: number, op: string, b: number) => op === "+" ? a + b : op === "-" ? a - b : a * b
+  const result = secondOperator === "*"
+    ? applyOp(firstTerm, firstOperator, applyOp(secondTerm, secondOperator, thirdTerm))
+    : applyOp(applyOp(firstTerm, firstOperator, secondTerm), secondOperator, thirdTerm)
+  const answer = result.toString()
 
     const captcha = {
       captchaId,
