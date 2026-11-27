@@ -29,7 +29,8 @@ export function servePublicFiles () {
       challengeUtils.solveIf(challenges.directoryListingChallenge, () => { return file.toLowerCase() === 'acquisitions.md' })
       verifySuccessfulPoisonNullByteExploit(file)
 
-      res.sendFile(path.resolve('ftp/', file))
+      const safeFile = path.basename(file)
+    res.sendFile(safeFile, { root: path.resolve('ftp') })
     } else {
       res.status(403)
       next(new Error('Only .md and .pdf files are allowed!'))
